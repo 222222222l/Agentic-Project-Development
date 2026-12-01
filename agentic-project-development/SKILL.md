@@ -67,6 +67,7 @@ produce several plans or documents.
 | LLM, prompt, RAG, ranking, semantic or agent quality | `references/eval-driven-development.md` |
 | Version-sensitive API, framework, protocol or source claim | `references/source-driven-development.md` |
 | Agent tools, state, memory, handoff, durable workflow or topology | `references/agent-system-engineering.md` |
+| Comparing a fixed DAG with event-driven coordination after measured handoff delays | `references/swarm-coordination-decision-2026-11-23.md` |
 | Skill creation/update/removal, persistent context, or harness policy | `references/skill-context-harness-governance.md` |
 | Model choice, authorized delegation, worker reuse or independent review | `references/project-model-routing.md` |
 | Execution overhead, repeated retrieval, idle turns or costly verification | `references/efficient-execution.md` |
