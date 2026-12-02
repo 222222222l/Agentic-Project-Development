@@ -40,6 +40,7 @@
 在仓库根目录运行已有检查：
 
 ```bash
+python agentic-project-development/scripts/select_workflow.py --work-type agent-system --bottleneck coordination
 python agentic-project-development/scripts/test_select_workflow.py
 python agentic-project-development/scripts/validate_skill_graph.py --skill-dir agentic-project-development
 python agentic-project-development/scripts/select_workflow.py --work-type review --scope project --risk high --task-role verification --verification-independence required
