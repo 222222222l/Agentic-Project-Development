@@ -22,7 +22,7 @@
 | `frontier-compact` | 能力强、工具成熟的宿主；精简阶段契约与按需参考 |
 | `portable-guided` | 陌生或工具有限环境；显式阶段、状态交接和有界委派 |
 | SDD/BDD/TDD/EDD | 规格、行为验收、测试或概率性输出评估 |
-| Agent系统工程 | 从简单可验证方案开始，测得收益后再增加状态图或多Agent |
+| Agent系统工程 | 从简单可验证方案开始；比较固定 DAG 与事件协调时，见[选型与回退条件](agentic-project-development/references/swarm-coordination-decision-2026-11-23.md) |
 | 长任务与自动迭代 | 明确验证目标、预算/停止规则、依赖和恢复状态 |
 | 补丁最小化 | 在行为已通过后，对符合条件的任务修改进行约束化缩减 |
 
@@ -40,6 +40,7 @@
 在仓库根目录运行已有检查：
 
 ```bash
+python agentic-project-development/scripts/select_workflow.py --work-type agent-system --bottleneck coordination
 python agentic-project-development/scripts/test_select_workflow.py
 python agentic-project-development/scripts/validate_skill_graph.py --skill-dir agentic-project-development
 python agentic-project-development/scripts/select_workflow.py --work-type review --scope project --risk high --task-role verification --verification-independence required

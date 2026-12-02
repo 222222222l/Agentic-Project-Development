@@ -258,6 +258,8 @@ def recommend(args: argparse.Namespace) -> dict:
     if agent_system:
         modes.append("agent-system-engineering")
         references.append("references/agent-system-engineering.md")
+        if args.bottleneck == "coordination":
+            references.append("references/swarm-coordination-decision-2026-11-23.md")
         reasons.append("tools, state, handoffs, memory, or agent topology need explicit contracts")
 
     if args.work_type == "skill":

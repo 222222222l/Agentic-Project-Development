@@ -22,7 +22,7 @@ This is a workflow/reference layer using the host's existing tools. It is not an
 | `frontier-compact` | Strong models in mature hosts; compact phase contracts and routed references |
 | `portable-guided` | Unfamiliar or limited hosts; explicit phases, state handoffs, bounded delegation |
 | SDD/BDD/TDD/EDD | Specification, behavior acceptance, tests, or probabilistic-output evaluation |
-| Agent-system engineering | Start with the simplest verifiable design; add state graphs or multiple agents after measured benefit |
+| Agent-system engineering | Start with the simplest verifiable design; compare [fixed DAGs and event-driven coordination (Chinese)](agentic-project-development/references/swarm-coordination-decision-2026-11-23.md) when coordination is the measured bottleneck |
 | Long tasks and iteration | Explicit verifier, budget/stop rules, dependencies, resume state |
 | Patch minimization | Constrained reduction of eligible task-owned edits after behavior passes |
 
@@ -41,6 +41,7 @@ and completion evidence.
 Existing repository checks:
 
 ```bash
+python agentic-project-development/scripts/select_workflow.py --work-type agent-system --bottleneck coordination
 python agentic-project-development/scripts/test_select_workflow.py
 python agentic-project-development/scripts/validate_skill_graph.py --skill-dir agentic-project-development
 python agentic-project-development/scripts/select_workflow.py --work-type review --scope project --risk high --task-role verification --verification-independence required

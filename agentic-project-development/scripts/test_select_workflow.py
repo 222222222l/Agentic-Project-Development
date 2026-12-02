@@ -87,6 +87,20 @@ class WorkflowRoutingTests(unittest.TestCase):
             self.assertIn("references/efficient-execution.md", result["required_references"])
             self.assertFalse(result["lightweight_path"])
 
+    def test_coordination_guide_requires_an_agent_system_and_coordination_bottleneck(self) -> None:
+        guide = "references/swarm-coordination-decision-2026-11-23.md"
+        for args, expected in (
+            (("--work-type", "agent-system", "--bottleneck", "coordination"), True),
+            (("--agent-system", "yes", "--bottleneck", "coordination"), True),
+            (("--work-type", "agent-system", "--bottleneck", "retry"), False),
+            (("--work-type", "feature", "--bottleneck", "coordination"), False),
+        ):
+            with self.subTest(args=args):
+                refs = route(*args)["required_references"]
+                self.assertEqual(refs.count(guide), int(expected))
+                for ref in refs:
+                    self.assertTrue((SELECTOR.parents[1] / ref).is_file(), ref)
+
     def test_semantic_work_does_not_take_lightweight_path(self) -> None:
         result = route("--risk", "low", "--determinism", "semantic")
         self.assertFalse(result["lightweight_path"])
