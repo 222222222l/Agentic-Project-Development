@@ -84,6 +84,18 @@ produce several plans or documents.
 | Method provenance and historical sources | `references/source-map.md` |
 | Research claims, limitations and September 2026 adoption decisions | `references/research-evidence-2026-09.md` |
 
+## Check Skill usefulness after model or library changes
+
+For substantial model, tool or Skill revisions, evaluate a capability sentinel
+before expanding the instruction set. Compare no-Skill, current Skill and candidate
+under matched task, permissions, budget and grader. Test routing with explicit
+invocation, relevant implicit requests and near-neighbor requests that must not
+activate the Skill. Distinguish discovery, read, activation and useful behavior;
+a missed retrieval and an ineffective procedure need different repairs.
+Keep a compact task-local candidate separate from the shared Skill until
+held-out evidence supports promotion. Read
+`references/skill-context-harness-governance.md` for the evaluation protocol.
+
 ## Evidence and Authority
 
 For Skill/context/harness changes, preserve the baseline and distinguish static
