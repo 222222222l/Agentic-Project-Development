@@ -191,6 +191,9 @@ def choose_execution_route(
 
 
 def recommend(args: argparse.Namespace) -> dict:
+    # Callers with a namespace from the previous selector lack the optional overlays.
+    domain = getattr(args, "domain", "general")
+    feedback_iteration = getattr(args, "feedback_iteration", False)
     modes: list[str] = []
     overlays: list[str] = []
     references: list[str] = []
@@ -223,11 +226,11 @@ def recommend(args: argparse.Namespace) -> dict:
         references.append("references/efficient-execution.md")
         reasons.append(f"observed {args.bottleneck} overhead calls for a targeted intervention")
 
-    if args.domain == "game":
+    if domain == "game":
         overlays.append("game-development")
         references.append("references/game-development.md")
         reasons.append("verify inputs, visible state, recovery and player feedback separately")
-    if args.feedback_iteration:
+    if feedback_iteration:
         overlays.append("feedback-iteration")
         references.append("references/feedback-iteration.md")
         reasons.append("compare isolated hypotheses against a repeatable baseline")
@@ -297,8 +300,8 @@ def recommend(args: argparse.Namespace) -> dict:
         and args.scope == "single-file"
         and args.horizon == "short"
         and args.bottleneck == "none"
-        and args.domain == "general"
-        and not args.feedback_iteration
+        and domain == "general"
+        and not feedback_iteration
         and args.delivery == "none"
         and not agent_system
         and not yes(args.loop_request)
