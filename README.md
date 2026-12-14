@@ -6,6 +6,15 @@
 
 本项目是工作流与参考方法层，使用宿主已有工具；不提供新的 Agent 运行时，也不会自动获得模型、权限或持久子 Agent。
 
+## 游戏开发与反馈迭代
+
+游戏功能用[游戏模块](agentic-project-development/references/game-development.md)选择玩法切片及验收。反复返工的各类任务可单独用[反馈迭代](agentic-project-development/references/feedback-iteration.md)。需要逐帧复核时可另装同级 [game-playtest-loop](game-playtest-loop/SKILL.md)，主模块可独立运行。
+
+```bash
+python agentic-project-development/scripts/select_workflow.py --domain game --work-type prototype --feedback-iteration
+python agentic-project-development/scripts/select_workflow.py --work-type bug --feedback-iteration
+```
+
 ## 方法
 
 - 简单修改采用“检查—修改—相关验证”；只为真实风险增加流程。

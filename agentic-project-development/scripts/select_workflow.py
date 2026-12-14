@@ -191,6 +191,9 @@ def choose_execution_route(
 
 
 def recommend(args: argparse.Namespace) -> dict:
+    # Callers with a namespace from the previous selector lack the optional overlays.
+    domain = getattr(args, "domain", "general")
+    feedback_iteration = getattr(args, "feedback_iteration", False)
     modes: list[str] = []
     overlays: list[str] = []
     references: list[str] = []
@@ -222,6 +225,15 @@ def recommend(args: argparse.Namespace) -> dict:
         overlays.append("efficient-execution")
         references.append("references/efficient-execution.md")
         reasons.append(f"observed {args.bottleneck} overhead calls for a targeted intervention")
+
+    if domain == "game":
+        overlays.append("game-development")
+        references.append("references/game-development.md")
+        reasons.append("verify inputs, visible state, recovery and player feedback separately")
+    if feedback_iteration:
+        overlays.append("feedback-iteration")
+        references.append("references/feedback-iteration.md")
+        reasons.append("compare isolated hypotheses against a repeatable baseline")
 
     if args.horizon == "long":
         overlays.append("dependency-and-resume-state")
@@ -288,6 +300,8 @@ def recommend(args: argparse.Namespace) -> dict:
         and args.scope == "single-file"
         and args.horizon == "short"
         and args.bottleneck == "none"
+        and domain == "general"
+        and not feedback_iteration
         and args.delivery == "none"
         and not agent_system
         and not yes(args.loop_request)
@@ -368,6 +382,10 @@ def recommend(args: argparse.Namespace) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--domain", choices=["general", "game"], default="general",
+                        help="Apply game guidance to playable behavior, including reviews.")
+    parser.add_argument("--feedback-iteration", action="store_true",
+                        help="Compare alternative fixes for recurring or subjective feedback.")
     parser.add_argument("--work-type", default="feature", choices=[
         "new-project", "feature", "bug", "refactor", "architecture", "migration",
         "library", "agent-system", "skill", "prototype", "review", "release", "research", "documentation"

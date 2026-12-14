@@ -6,6 +6,15 @@ A portable development-workflow Skill for software and Agent projects. It select
 
 This is a workflow/reference layer using the host's existing tools. It is not an Agent runtime and cannot grant models, permissions, or persistent workers.
 
+## Game development and feedback
+
+Select a playable slice with the [game module](agentic-project-development/references/game-development.md), or use [feedback iteration](agentic-project-development/references/feedback-iteration.md) in any domain. The optional standalone [game-playtest-loop](game-playtest-loop/SKILL.md) includes an exact trace checker. Neither installation requires the other.
+
+```bash
+python agentic-project-development/scripts/select_workflow.py --domain game --work-type prototype --feedback-iteration
+python agentic-project-development/scripts/select_workflow.py --work-type bug --feedback-iteration
+```
+
 ## Method
 
 - For a simple edit: inspect, change, and perform the relevant check. Add process only to reduce a material risk.
