@@ -24,6 +24,26 @@ def route(*args: str) -> dict:
 
 
 class WorkflowRoutingTests(unittest.TestCase):
+    def test_game_review_preserves_read_only_and_loop_policy(self) -> None:
+        r = route("--work-type", "review", "--domain", "game", "--loop-request", "yes",
+                  "--quantifiable", "no", "--delegation-policy", "forbidden")
+        self.assertEqual(r["primary_mode"], "review-and-quality-gates")
+        self.assertIn("references/game-development.md", r["required_references"])
+        self.assertEqual(r["loop_decision"], "refuse-loop-fallback-ordinary-task")
+        self.assertFalse(r["execution_route"]["delegate"])
+
+    def test_optional_feedback_routes(self) -> None:
+        for domain in ("general", "game"):
+            for feedback in (False, True):
+                r = route("--risk", "low", "--work-type", "prototype", "--domain", domain,
+                          *(["--feedback-iteration"] if feedback else []))
+                for mode, active in (("game-development", domain == "game"),
+                                     ("feedback-iteration", feedback)):
+                    self.assertEqual(mode in r["recommended_modes"], active)
+                    self.assertEqual(f"references/{mode}.md" in r["required_references"], active)
+                self.assertEqual(r["lightweight_path"], domain == "general" and not feedback)
+                self.assertFalse(r["execution_route"]["delegate"])
+
     def test_small_task_stays_with_main_agent(self) -> None:
         result = route("--work-type", "feature", "--scope", "single-file", "--risk", "low")
         execution = result["execution_route"]

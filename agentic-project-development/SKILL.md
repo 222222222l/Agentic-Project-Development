@@ -1,6 +1,6 @@
 ---
 name: agentic-project-development
-description: Develop, debug, review, and evaluate software or agent systems with task-sized planning, evidence-grounded execution, and targeted verification. Use for project implementation, architecture, coding-agent efficiency, Skill/context/harness updates, and sustained autonomous development. Adapt effort to the actual model and tools; avoid imposing a full workflow on small edits.
+description: Develop, debug, review, and evaluate software or agent systems with task-sized planning, evidence-grounded execution, and targeted verification. Use for playable game prototypes, playtesting, evidence-based iteration, project implementation, architecture, coding-agent efficiency, Skill/context/harness updates, and sustained autonomous development. Adapt effort to the actual model and tools; avoid imposing a full workflow on small edits.
 ---
 
 # Agentic Project Development
@@ -30,6 +30,11 @@ Choose instruction density from observed capability. Use compact guidance when
 the current model and tools reliably preserve constraints and verify work;
 expand only weak or unfamiliar phases. Read `references/model-capability-profiles.md`
 when that choice is uncertain or an explicit profile is requested.
+
+When feedback is vague, keep the original observation, the behavior to preserve,
+and the earliest falsifiable difference. Treat the proposed cause as a hypothesis.
+Run the same input before and after. Keep technical verification separate from
+human preference. Track failed attempts in the cost of each accepted outcome.
 
 ## Execution Contract
 
@@ -61,6 +66,8 @@ produce several plans or documents.
 
 | Trigger | Reference |
 | --- | --- |
+| Playable prototype, game feel, narrative timing, tuning or replay acceptance | `references/game-development.md` |
+| Repeated corrections, competing hypotheses or manual parameter churn | `references/feedback-iteration.md` |
 | Ambiguous outcome, new project, substantial cross-module work | `references/spec-driven-development.md` |
 | User-visible rule, permission, API or UI behavior | `references/acceptance-bdd.md` |
 | Deterministic behavior at a known seam or meaningful regression | `references/test-driven-development.md` |

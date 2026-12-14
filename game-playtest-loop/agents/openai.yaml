@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏原型与试玩验收"
+  short_description: "把参考图与试玩反馈转成可调参数、可复跑的检查点和独立验收证据"
+  default_prompt: "使用 $game-playtest-loop 为这段游戏原型确定核心体验，完成一轮可复现的试玩对比并区分功能结果与玩家评价。"
