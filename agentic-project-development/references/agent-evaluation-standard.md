@@ -5,6 +5,7 @@
 - Evaluation object and evidence packet
 - Dataset and grader requirements
 - Metric definitions
+- [Environment comparison](#environment-comparison)
 - Skill and context policy experiments
 - Default release gates
 - Experiment and online validation rules
@@ -308,6 +309,53 @@ Separate three reports: diagnostic behavior changes, final task performance,
 and resource cost. An activated rule can be followed without improving success;
 use rule-withheld controls for material instruction additions. See
 `skill-context-harness-governance.md` for the staged verification procedure.
+
+## Environment comparison
+
+Use this four-arm design to decide whether an environment change earns its
+cost. Keep the host's organization, model and product variant labels separate
+from the following arm names. This is a conditional comparison within an
+existing task, never a requirement to open four workstreams.
+
+| Arm | Only intended change |
+| --- | --- |
+| env:A | Freeze the current actions, observations, scripts and approved defaults. |
+| env:B | Add scoped state, dependencies and failure feedback to A. Keep actions fixed. |
+| env:C | Add bounded programming on disposable state to B. Preserve the same authority and submission path. |
+| env:D | Add one approved, relevant method to C. Log its version, retrieval, use, skip or revocation. |
+
+If the baseline already includes a capability, isolate a specific increment or
+mark that contrast unavailable. Never remove safety controls to force a
+difference. Run only the adjacent pairs needed for the decision. Record
+unavailable arms and reasons. Do not report a partial run as a four-arm result.
+
+- Freeze the task family, normal cases and novel requests without a dedicated
+  action, rubric, solver budget, stop rules, minimum useful effect and hard
+  gates. Reset state, caches and context per trial. Randomize order, repeat
+  paired trials and cluster by independent task. Keep diagnostic failures out
+  of final confirmation. Withhold both the method and its examples from the
+  control. Never use a method on its own training or selection cases as proof
+  of transfer.
+- Reuse the evidence packet. Associate each trial with its arm, task, input
+  and candidate revisions, harness ID, observed model route, independent
+  verdict and evidence. Include first-attempt and eventual successes over all
+  assigned trials, violations, timeouts, retries, human minutes and total cost
+  per accepted outcome. With zero acceptances report total cost and an
+  undefined unit cost. Keep subjective preference separate.
+- Estimate B minus A for observation, C minus B for programming and D minus C
+  for method reuse. For a model upgrade, repeat matched arms within each
+  model. Let P be the final acceptance rate on the same assigned tasks.
+  `G = (P_new,C - P_old,C) - (P_new,A - P_old,A)` measures the extra gain
+  associated with observation and programming together. Substitute B for A
+  for the incremental programming contrast. Report uncertainty and costs.
+  Unknown routing precludes attribution to a specific backend.
+- A protected-state violation fails the candidate. Require independent
+  confirmation, preserved quality and a predeclared net benefit before a
+  default change. Otherwise keep the simpler baseline and record why.
+
+Example: a proposed reordering passes a preview but changes a protected link
+after reload. Reject that candidate even if it used fewer calls. A stale
+revision must produce no write. Test recovery against the original artifact.
 
 ## Skill and Context Policy Experiments
 
