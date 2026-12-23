@@ -113,6 +113,16 @@ explicitly replace or cancel the goal. Answer status briefly and continue the
 remaining authorized work. A skill guideline cannot override the user's scope;
 when it materially blocks progress, identify the exact file and rule.
 
+## State over Action
+
+When changing tools or feedback, define the desired state, protected fields
+and an independent readback. Prefer existing operations. For a missing
+operation, consult `references/agent-system-engineering.md` before trying
+bounded computation on a disposable copy. Only the host can grant permissions
+or commit changes. When deciding whether the environment improves outcomes,
+use the relevant paired arms in `references/agent-evaluation-standard.md`.
+Keep routine edits on the lightweight path.
+
 ## Optional Decision Record and Tools
 
 Keep only fields needed for the current task:

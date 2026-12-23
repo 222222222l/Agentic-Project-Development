@@ -7,6 +7,7 @@
 - Tool and context efficiency
 - Framework selection
 - Model-harness evaluation and human control
+- [State over Action](#state-over-action)
 
 ## Use When
 
@@ -117,3 +118,34 @@ already given for the same scope. Keep authorization separate from model
 confidence. Make retries idempotent where possible, attach rollback or
 compensation to side effects, and never let a recovered trajectory conceal an
 earlier external mutation.
+
+## State over Action
+
+Use this when a fixed tool cannot express an authorized goal or when changing
+what an agent can observe or compute. Keep the simplest working action for
+routine work. Describe the target state and invariants without prescribing the
+solver. The host owns the authoritative state and every real effect.
+
+1. Read a scoped projection with stable IDs, base revision, provenance, units,
+   dependencies, protected fields and missing observations. Fetch detail only
+   for the decision at hand. Keep the final holdout inaccessible.
+2. Use a programmable execution environment only when the host can constrain
+   inputs, writable scratch space, network, credentials, time and cost. A copy
+   alone cannot confine code. Keep production, approval records and graders
+   outside the writer's reach. Otherwise use approved operations or return a
+   proposal with the missing capability. The Skill grants no execution rights.
+3. Return a typed candidate delta, assumptions, affected IDs, artifact digest
+   and replay evidence. An independent verifier recomputes the effect from
+   trusted inputs, checks preserved fields and rejects stale or mismatched
+   evidence. Test one valid change and one plausible shortcut that must fail.
+4. Only the host may apply through its existing transaction after rechecking
+   the base, authorization, approvals and idempotency key. Read back the
+   actual outcome independently. On a lost reply, reconcile before retry.
+   On drift, stop and rebuild from the new baseline. On a failed postcondition,
+   use the authorized rollback or compensation path and verify recovery.
+
+Reuse the task receipt. Capture the base, proposed and observed differences,
+verifier identity and evidence, failed attempts and the next safe action. If
+deciding whether additional access to observations, computation or experience
+helps, use the [environment comparison](agent-evaluation-standard.md#environment-comparison)
+within this task. Preserve existing role selection and delivery gates.

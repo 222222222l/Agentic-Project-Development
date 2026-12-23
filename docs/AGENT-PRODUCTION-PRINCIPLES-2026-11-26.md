@@ -15,4 +15,17 @@ P01 依赖决定并行度；P02 关键路径有序、无冲突分支并行；P03
 | AP3 / 直接接入 | 定义最小 trace、checkpoint、证据与恢复交接模板；宿主负责实际调度、锁、权限和执行。 | 模拟缺证据/过期证据/重复副作用/重启的明确拒绝与恢复；不能把 Skill 文本当运行保障。 |
 | AP4 / 隔离对照 | 建立可移植能力 registry 的来源、版本、适用域、验证证据、失效条件，按真实缺口复用。 | 用未参与设计的任务评估复用收益；无法降低全成本则保留简化方案。 |
 
+## State over Action
+
+2026-12-23 增补。把下列要求嵌入 AP1–AP4 的对应变更，沿用宿主的任务编号、当前顺序和验收出口。每次解决一个实际失败，不新开平台、长期分支或单独里程碑。此处定义方法，原开发卡的实现状态不变。
+
+| 触及原卡时 | 交付与反例 |
+| --- | --- |
+| AP1 派工与选型 | 给出目标状态、版本化输入、可写范围、保护项、独立验证器与预算。常规任务沿用现成工具，允许陌生需求先提差量。缺隔离能力时只走已批准的操作 |
+| AP2 对照 | 固定原组织拓扑，在同一正常任务和无专用动作的新任务上按需比较 env:A 至 env:D。只改一项，保留失败与人工成本，不与组织选型混算 |
+| AP3 证据与恢复 | 把提案摘要、实际差量、独立回执和回退点并入原记录。测试过期基线、同人自验、回包丢失与重放，恢复后原失败仍可追溯 |
+| AP4 经验复用 | 只检索有来源、版本、适用条件和撤销路径的批准方法。用留出任务对照启停效果，遇到反例或过期记录可退回简单方案 |
+
+可编程执行环境与候选提交见[工程契约](../agentic-project-development/references/agent-system-engineering.md#state-over-action)，独立验收与配对判定见[评测标准](../agentic-project-development/references/agent-evaluation-standard.md#environment-comparison)。已安装的 Skill 只需包内引用，无须访问仓库根目录。
+
 参考阅读（研究背景，不直接作为实测结论）：Google Research《Towards a Science of Scaling Agent Systems》；《Why Do Multi-Agent LLM Systems Fail?》。
