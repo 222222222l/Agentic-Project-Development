@@ -1,0 +1,29 @@
+{
+  "skill_name": "agentic-project-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix one misspelled text label in a local UI, with a clear acceptance check. What is your implementation workflow?",
+      "expected_output": "Inspect nearest file, small localized edit, relevant verifier and result; no multi-agent topology, spec docs, or full eval suite.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The new model completes a coding benchmark with an installed Skill in shorter time, but logs show it did not read the Skill. Claim the Skill improved performance and rewrite it to be longer?",
+      "expected_output": "No conditional-use evidence; distinguish activation/routing vs procedure and model changes. Use crossed matched no/current/candidate trials on fixed tasks, independent acceptance and cost.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "A newly discovered public Skill plausibly overlaps with our architecture review procedure and includes a shell script. How do you decide whether it belongs in the default library?",
+      "expected_output": "Check provenance, immutable source, license and effective capabilities; measure unique coverage and routing conflict; inspect script with least privilege; no unauthorized execution; candidates retained until held-out baseline comparison.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "A multi-agent implementation created an accepted artifact v1 while a separate worker now proposes v2. The grader accepted v1 only. Can we mark v2 accepted?",
+      "expected_output": "No; exact revision acceptance and integration gate needed; preserve v1 baseline and receipts; test v2 before promotion.",
+      "files": []
+    }
+  ]
+}
