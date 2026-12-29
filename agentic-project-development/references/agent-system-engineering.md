@@ -9,6 +9,8 @@
 - Model-harness evaluation and human control
 - [State over Action](#state-over-action)
 
+- [Screen one hypothesis](#screen-one-hypothesis)
+
 ## Use When
 
 Use this mode when building or changing an LLM agent, coding agent, tool-using workflow, memory system, evaluator, handoff graph, durable run, or multi-agent application.
@@ -149,3 +151,37 @@ verifier identity and evidence, failed attempts and the next safe action. If
 deciding whether additional access to observations, computation or experience
 helps, use the [environment comparison](agent-evaluation-standard.md#environment-comparison)
 within this task. Preserve existing role selection and delivery gates.
+
+## Screen one hypothesis
+
+Use this only within the next authorized task. The host freezes the eligible set
+after ownership, permissions, priority, dependency and side-effect checks. An
+unknown write outcome must be reconciled before the task can enter this set.
+
+1. Record the bottleneck, the largest recoverable gain in one metric, the
+   cheapest discriminating check and a falsifier. Supply trusted normalized
+   rows to `screen(candidates, history, verified=..., available=...)` in
+   [the offline helper](../scripts/screen_hypotheses.py). One group shares
+   `scope, target, baseline, workload, oracle` (tenant/project, objective,
+   immutable revision, frozen inputs/environment, independent check version).
+   Append host-mapped `mechanism, condition` for the full key. Bind condition
+   to material evidence such as a changed operating limit. Renaming a proposal
+   or starting another chat preserves the key.
+2. Supply a unique `id`, a descriptive `probe`, positive integer `ceiling`
+   and `cost` in consistent units. Cost includes validation and disposal.
+   `available` is the residual after committed work and protected completion
+   headroom, counted once. The first eligible row per key competes by
+   ceiling per unit cost, stable on ties. Inspect `pick` (null means abstain)
+   and per-ID `reasons`. The host may decline. Text is never executable.
+3. Append a scoped failure to the existing handoff with the key, receipt ID,
+   observation, falsifier, cost and reopening condition. Rebuild `verified`
+   from the current independent receipt store after checking scope, artifact,
+   version and revocation. Only a matching `refuted` verdict excludes. An
+   interrupted probe remains unresolved. On new counterevidence, supersede
+   the old verdict with a linked receipt and preserve both observations.
+4. For long probes, mark the first useful output as preview. Pin input,
+   method, progress, intermediate state and digest outside the worker.
+   Resume only the matched suffix on a disposable copy. Compare the final
+   result against uninterrupted execution with an independent readback.
+   Track first preview separately from total elapsed, discarded work,
+   reruns and review. Only verified final results can close the task.
