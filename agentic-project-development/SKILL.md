@@ -123,6 +123,11 @@ or commit changes. When deciding whether the environment improves outcomes,
 use the relevant paired arms in `references/agent-evaluation-standard.md`.
 Keep routine edits on the lightweight path.
 
+For competing fixes to one approved gap, use the experiment key and receipt
+rules in `references/agent-system-engineering.md`. The optional offline helper
+`scripts/screen_hypotheses.py` recommends at most one probe. Reconcile uncertain
+effects before retries and reserve completion and verification costs first.
+
 ## Optional Decision Record and Tools
 
 Keep only fields needed for the current task:

@@ -29,3 +29,16 @@ P01 依赖决定并行度；P02 关键路径有序、无冲突分支并行；P03
 可编程执行环境与候选提交见[工程契约](../agentic-project-development/references/agent-system-engineering.md#state-over-action)，独立验收与配对判定见[评测标准](../agentic-project-development/references/agent-evaluation-standard.md#environment-comparison)。已安装的 Skill 只需包内引用，无须访问仓库根目录。
 
 参考阅读（研究背景，不直接作为实测结论）：Google Research《Towards a Science of Scaling Agent Systems》；《Why Do Multi-Agent LLM Systems Fail?》。
+
+### AP1–AP4 内的假设筛选与失败复用（2026-12-29）
+
+随原卡交付，每次只检验当前缺口中的一个机制。[接口与恢复约束](../agentic-project-development/references/agent-system-engineering.md#screen-one-hypothesis)由宿主在现有交接记录上投影。当前提供离线筛选函数和合成回归，存储、派单及验收沿用宿主。
+
+| 原卡 | 下次触发及验收 |
+| --- | --- |
+| AP1 | 同一指标有多个解释时，先写可改善上限、反证和最小检查成本。只在已准入组内筛选。可用 255 单位时跳过需 257 的检查，不挪用收尾额度。 |
+| AP2 | 固定输入、版本和独立判据，对照全算、直接截断、预览后续算。原发束实验有 94 组提出提前截断，其中 48 组峰值误差反增。把峰值劣化作为否决直接交付的反例，预览耗时另报。 |
+| AP3 | 交接带上进度、宿主固定的摘要和未决副作用。重启先核账，恢复后对照全算终态。错版丢弃暂存结果，保留沉没成本。 |
+| AP4 | 重开会话先核旧证据。同条件下改名仍排除已证伪的截断方案，允许检查续算。变更工作负载、验收口径或撤销旧证据时可复查，保留前因及新结果。 |
+
+仓库根目录运行 `python3 -B -m unittest discover -s tests -p test_hypotheses.py`，检查跨会话重载、同名异域、撤销、同分顺序和额度不足。以完整验收件数及全成本判断是否复用。
