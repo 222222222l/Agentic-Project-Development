@@ -273,6 +273,33 @@ gate than ordinary editing:
 Do not let an evolving agent edit its own verifier or silently broaden its
 permissions. Do not equate benchmark gain with long-term maintainability.
 
+## Model and library drift maintenance (2026-12-09)
+
+Separate routing utility from conditional execution utility. Use a small labeled
+query suite including explicit aliases, natural paraphrases, confusing near-neighbor
+requests, and tasks that should use no Skill. Record top candidate set, selected
+Skill, actual load, behavior evidence, and outcome. Correct routing or metadata
+before rewriting a procedure when its failure is non-discovery or wrong selection.
+Do not optimize a retriever metric alone.
+
+On a model/harness upgrade, run a fixed diagnostic set with three conditions:
+no Skill, current Skill, candidate Skill. Compare within the same model-harness;
+when testing drift, cross the current and new model/harness with all three
+conditions if both are available. Use equal task budget and independent verifiers.
+Treat fewer tokens as a gain only if acceptance and regression criteria remain
+satisfied. Preserve an old version that outperforms for limited capability or
+harness cases, but don't infer general transfer from one host. Cases used to
+author a revision are development cases; reserve a separate final holdout.
+
+Research basis:
+- [SkillsBench](https://arxiv.org/abs/2602.12670) 2026: matched skill/no-skill evaluation across multiple model-harness systems; focused curated modules often help, but effect varies by task and self-authored skills are unreliable. [Updated 2026 leaderboard](https://www.skillsbench.ai/) explicitly distinguishes matched and skills-only results. Treat benchmark inventory/revision as part of the claim.
+- [How Well Do Agentic Skills Work in the Wild](https://arxiv.org/abs/2604.04323) 2026: realistic retrieval settings weakened gains across a 34k skill collection; query-specific refinement helped when starting skills were relevant. Adopt separate routing/conditional-use tests, not automatic permanent query-specific rewrites.
+- [SkillRet](https://arxiv.org/abs/2605.05726) 2026: separate realistic retrieval benchmark with disjoint skill pools. Use its diagnosis to include distractor and long/noisy query cases; this project does not train or assert its retriever accuracy.
+- [OpenSpec concepts](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md): separate current specification from proposed changes; this is an external workflow pattern, not efficacy proof. Preserve current contract, candidate diff and accepted revisions without importing code.
+
+All links checked for relevance on 2026-12-09. These are adaptation reasons,
+not empirical performance claims for this Skill.
+
 ## Decision Record
 
 ```markdown
